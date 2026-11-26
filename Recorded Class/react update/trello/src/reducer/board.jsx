@@ -1,5 +1,3 @@
-import Boards from "../pages/Boards";
-
 export const boardReducer = (boards = [], action) => {
   switch (action.type) {
     case "CHANGE_BOARD": {
@@ -39,7 +37,7 @@ export const boardReducer = (boards = [], action) => {
     }
 
     case "REMOVE_LIST_ID_FROM_A_BOARD": {
-      const updatedBoards = Boards.map((item) => {
+      const updatedBoards = boards.map((item) => {
         if (item.id === action.payload.id) {
           return {
             ...item,
