@@ -5,6 +5,7 @@ import BoardProvider from "./contexts/BoardContext.jsx";
 import ListProvider from "./contexts/ListContext.jsx";
 import TaskProvider from "./contexts/TaskContext.jsx";
 import { router } from "./router/router.jsx";
+import "./index.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
