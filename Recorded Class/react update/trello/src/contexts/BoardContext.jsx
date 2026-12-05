@@ -1,5 +1,5 @@
 import { createContext, useReducer } from "react";
-import { boardReducer } from "../reducer/board";
+import { boardReducer } from "../reducer/Board";
 
 export const BoardContext = createContext();
 

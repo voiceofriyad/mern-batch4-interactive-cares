@@ -1,5 +1,5 @@
 import { createContext, useReducer } from "react";
-import { listReducer } from "../reducer/list";
+import { listReducer } from "../reducer/List";
 
 export const ListContext = createContext();
 
