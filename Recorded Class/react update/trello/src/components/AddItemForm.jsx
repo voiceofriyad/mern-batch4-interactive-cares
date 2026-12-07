@@ -13,7 +13,7 @@ const AddItemForm = ({
             value={title}
             onChange={onChangeHandler}
             cols="30"
-            row="2"
+            rows="2"
             className="form-textarea"
           ></textarea>
         </form>

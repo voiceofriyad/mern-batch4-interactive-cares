@@ -18,7 +18,7 @@ const BoardItem = ({ board }) => {
       dispatchListActions({ type: "REMOVE_LIST", payload: listId });
     });
 
-    board.lists.forEach((taskId) => {
+    board.tasks.forEach((taskId) => {
       dispatchTaskActions({ type: "REMOVE_TASK", payload: taskId });
     });
   };

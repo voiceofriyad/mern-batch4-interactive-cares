@@ -15,7 +15,8 @@ const TaskCard = ({ task, index }) => {
   const { dispatchListActions } = useContext(ListContext);
   const { dispatchTaskActions } = useContext(TaskContext);
 
-  const removeHandler = () => {
+  const removeHandler = (e) => {
+    e.stopPropagation();
     dispatchTaskActions({
       type: "REMOVE_TASK",
       payload: task.id,
@@ -33,12 +34,16 @@ const TaskCard = ({ task, index }) => {
       type: "REMOVE_TASK_ID_FROM_A_BOARD",
       payload: {
         id: task.boardId,
-        title: taskTitle,
+        taskId: task.id,
       },
     });
   };
 
   const submitHandler = () => {
+    if (taskTitle.trim() === "") {
+      return alert("Please Provide a Valid Title");
+    }
+
     dispatchTaskActions({
       type: "UPDATE_TASK_TITLE",
       payload: {

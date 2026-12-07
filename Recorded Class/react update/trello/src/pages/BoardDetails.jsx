@@ -27,7 +27,13 @@ const BoardDetails = () => {
 
   const submitHandler = (e) => {
     e.preventDefault();
+
+    if (listTitle.trim() === "") {
+      return alert("Please Provide a Valid Title");
+    }
+
     const id = crypto.randomUUID();
+
     dispatchListActions({
       type: "CREATE_LIST",
       payload: {

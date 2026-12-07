@@ -18,6 +18,10 @@ const TaskList = ({ list }) => {
   const { dispatchBoardActions } = useContext(BoardContext);
 
   const submitHandler = () => {
+    if (taskTitle.trim() === "") {
+      return alert("Please Provide a Valid Title");
+    }
+
     const taskId = crypto.randomUUID();
 
     dispatchTaskActions({
@@ -33,7 +37,7 @@ const TaskList = ({ list }) => {
     dispatchListActions({
       type: "ADD_TASK_ID_TO_A_LIST",
       payload: {
-        id: list.boardId,
+        id: list.id,
         taskId: taskId,
       },
     });
