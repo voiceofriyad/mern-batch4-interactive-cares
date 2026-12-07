@@ -8,6 +8,7 @@ import TaskList from "../components/TaskList";
 
 import { BoardContext } from "../contexts/BoardContext";
 import { ListContext } from "../contexts/ListContext";
+import { TaskContext } from "../contexts/TaskContext";
 
 const BoardDetails = () => {
   const [editMode, setEditMode] = useState(false);
@@ -19,6 +20,8 @@ const BoardDetails = () => {
   const { dispatchBoardActions } = useContext(BoardContext);
 
   const { lists, dispatchListActions } = useContext(ListContext);
+
+  const { dispatchTaskActions } = useContext(TaskContext);
 
   const renderedList = lists.filter((item) => item.boardId === boardId);
 
@@ -46,7 +49,41 @@ const BoardDetails = () => {
     setListTitle("");
   };
 
-  const dragHandler = () => {};
+  const dragHandler = (result) => {
+    // console.log(result, 'result');
+    const { draggableId, destination, source } = result;
+
+    if (!destination) {
+      // console.log(destination); null
+      return;
+    }
+
+    if (
+      source.droppableId === destination.droppableId &&
+      source.index === destination.index
+    ) {
+      return;
+    }
+
+    if (source.droppableId !== destination.droppableId) {
+      dispatchTaskActions({
+        type: "CHANGE_LIST_ID_TO_A_TASK",
+        payload: {
+          id: draggableId,
+          listId: destination.droppableId,
+        },
+      });
+    }
+
+    dispatchListActions({
+      type: "SORT_TASKS_IDS_IN_A_LIST",
+      payload: {
+        draggableId,
+        source,
+        destination,
+      },
+    });
+  };
 
   return (
     <DragDropContext onDragEnd={dragHandler}>
