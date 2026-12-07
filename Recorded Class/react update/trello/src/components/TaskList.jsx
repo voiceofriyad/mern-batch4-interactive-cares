@@ -6,6 +6,7 @@ import { TaskContext } from "../contexts/TaskContext";
 
 import AddItem from "./AddItem";
 import AddItemForm from "./AddItemForm";
+import TaskCard from "./TaskCard";
 
 const TaskList = ({ list }) => {
   const [taskTitle, setTaskTitle] = useState("");
@@ -86,7 +87,7 @@ const TaskList = ({ list }) => {
       {list.tasks
         .map((item) => tasks.find((el) => el.id === item))
         .map((task) => (
-          <li key={task.id}>{task.title}</li>
+          <TaskCard key={task.id} task={task} />
         ))}
 
       {editMode === false ? (
