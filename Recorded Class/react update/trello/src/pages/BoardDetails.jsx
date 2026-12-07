@@ -1,8 +1,11 @@
 import { useContext, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { DragDropContext } from "@hello-pangea/dnd";
+
 import AddItem from "../components/AddItem";
 import AddItemForm from "../components/AddItemForm";
 import TaskList from "../components/TaskList";
+
 import { BoardContext } from "../contexts/BoardContext";
 import { ListContext } from "../contexts/ListContext";
 
@@ -43,26 +46,30 @@ const BoardDetails = () => {
     setListTitle("");
   };
 
+  const dragHandler = () => {};
+
   return (
-    <div className="d-flex m-top-sm flex-direction-row">
-      <Link to="/">Back to Boards</Link>
+    <DragDropContext onDragEnd={dragHandler}>
+      <div className="d-flex m-top-sm flex-direction-row">
+        <Link to="/">Back to Boards</Link>
 
-      {renderedList.map((list) => (
-        <TaskList key={list.id} list={list} />
-      ))}
+        {renderedList.map((list) => (
+          <TaskList key={list.id} list={list} />
+        ))}
 
-      {editMode === false ? (
-        <AddItem listAddItem={true} setEditMode={setEditMode} />
-      ) : (
-        <AddItemForm
-          listForm={true}
-          title={listTitle}
-          onChangeHandler={(e) => setListTitle(e.target.value)}
-          setEditMode={setEditMode}
-          submitHandler={submitHandler}
-        />
-      )}
-    </div>
+        {editMode === false ? (
+          <AddItem listAddItem={true} setEditMode={setEditMode} />
+        ) : (
+          <AddItemForm
+            listForm={true}
+            title={listTitle}
+            onChangeHandler={(e) => setListTitle(e.target.value)}
+            setEditMode={setEditMode}
+            submitHandler={submitHandler}
+          />
+        )}
+      </div>
+    </DragDropContext>
   );
 };
 

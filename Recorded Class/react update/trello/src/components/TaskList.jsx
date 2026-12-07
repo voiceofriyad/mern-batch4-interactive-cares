@@ -1,4 +1,5 @@
 import { useContext, useState } from "react";
+import { Droppable } from "@hello-pangea/dnd";
 
 import { BoardContext } from "../contexts/BoardContext";
 import { ListContext } from "../contexts/ListContext";
@@ -76,33 +77,44 @@ const TaskList = ({ list }) => {
   };
 
   return (
-    <div className="list-container">
-      <div className="list-title-container">
-        <h5>{list.title}</h5>
-        <p className="add-item-icon" onClick={removeHandler}>
-          x
-        </p>
-      </div>
+    <Droppable droppableId={list.id}>
+      {(provided) => (
+        <div
+          ref={provided.innerRef}
+          {...provided.droppableProps}
+          className="list-container"
+        >
+          <div>
+            <div className="list-title-container">
+              <h5>{list.title}</h5>
+              <p className="add-item-icon" onClick={removeHandler}>
+                x
+              </p>
+            </div>
 
-      {list.tasks
-        .map((item) => tasks.find((el) => el.id === item))
-        .map((task) => (
-          <TaskCard key={task.id} task={task} />
-        ))}
+            {list.tasks
+              .map((item) => tasks.find((el) => el.id === item))
+              .map((task, index) => (
+                <TaskCard key={task.id} task={task} index={index} />
+              ))}
 
-      {editMode === false ? (
-        <AddItem listAddItem={false} setEditMode={setEditMode} />
-      ) : (
-        <AddItemForm
-          title={taskTitle}
-          onChangeHandler={(e) => {
-            setTaskTitle(e.target.value);
-          }}
-          setEditMode={setEditMode}
-          submitHandler={submitHandler}
-        />
+            {editMode === false ? (
+              <AddItem listAddItem={false} setEditMode={setEditMode} />
+            ) : (
+              <AddItemForm
+                title={taskTitle}
+                onChangeHandler={(e) => {
+                  setTaskTitle(e.target.value);
+                }}
+                setEditMode={setEditMode}
+                submitHandler={submitHandler}
+              />
+            )}
+          </div>
+          {provided.placeholder}
+        </div>
       )}
-    </div>
+    </Droppable>
   );
 };
 
