@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import AddItem from "../components/AddItem";
 import AddItemForm from "../components/AddItemForm";
+import TaskList from "../components/TaskList";
 import { BoardContext } from "../contexts/BoardContext";
 import { ListContext } from "../contexts/ListContext";
 
@@ -47,7 +48,7 @@ const BoardDetails = () => {
       <Link to="/">Back to Boards</Link>
 
       {renderedList.map((list) => (
-        <li key={list.id}>{list.title}</li>
+        <TaskList key={list.id} list={list} />
       ))}
 
       {editMode === false ? (
