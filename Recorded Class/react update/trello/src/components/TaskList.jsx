@@ -33,7 +33,7 @@ const TaskList = ({ list }) => {
     dispatchListActions({
       type: "ADD_TASK_ID_TO_A_LIST",
       payload: {
-        id: list.id,
+        id: list.boardId,
         taskId: taskId,
       },
     });
@@ -61,14 +61,14 @@ const TaskList = ({ list }) => {
       dispatchBoardActions({
         type: "REMOVE_TASK_ID_FROM_A_BOARD",
         payload: {
-          id: list.id,
+          id: list.boardId,
           taskId: taskId,
         },
       });
     });
 
     dispatchBoardActions({
-      type: "REMOVE_LIST_ID_OF_A_BOARD",
+      type: "REMOVE_LIST_ID_FROM_A_BOARD",
       payload: {
         id: list.boardId,
         listId: list.id,

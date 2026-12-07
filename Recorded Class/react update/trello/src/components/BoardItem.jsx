@@ -14,11 +14,11 @@ const BoardItem = ({ board }) => {
 
     dispatchBoardActions({ type: "REMOVE_BOARD", payload: board.id });
 
-    board.list.forEach((listId) => {
+    board.lists.forEach((listId) => {
       dispatchListActions({ type: "REMOVE_LIST", payload: listId });
     });
 
-    board.list.forEach((taskId) => {
+    board.lists.forEach((taskId) => {
       dispatchTaskActions({ type: "REMOVE_TASK", payload: taskId });
     });
   };
